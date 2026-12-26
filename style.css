@@ -1,0 +1,53 @@
+:root { --fundo:#f4f3fa; --texto:#1e1b36; --mudo:#6b6785; --indigo:#4f46c8; --suave:#ecebfa; --borda:#e4e2f1; --sombra:0 6px 24px #2e27700f; }
+* { box-sizing:border-box; }
+[hidden] { display:none !important; }
+body { margin:0; font:15px/1.5 "Plus Jakarta Sans",system-ui,sans-serif; background:var(--fundo); color:var(--texto); }
+h1 { font-size:1.5rem; font-weight:800; letter-spacing:-.03em; margin:0; }
+h2 { font-size:1.1rem; margin:0; }
+svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; flex:none; }
+main { max-width:1100px; margin:auto; padding:28px 16px; }
+header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:16px; margin-bottom:28px; }
+.marca { display:flex; align-items:center; gap:12px; }
+.logo { display:inline-grid; place-items:center; width:44px; height:44px; border-radius:14px; color:#fff; background:linear-gradient(135deg,#4f46c8,#7c4dd8); }
+nav { display:flex; flex-wrap:wrap; gap:8px; }
+button, nav a { display:inline-flex; align-items:center; justify-content:center; gap:8px; font:inherit; font-weight:600; border:0; border-radius:10px; padding:10px 15px; color:#fff; background:linear-gradient(135deg,#4f46c8,#7c4dd8); cursor:pointer; text-decoration:none; transition:transform .15s,filter .15s,background-color .15s; }
+button:hover, nav a:hover { filter:brightness(1.06); transform:translateY(-1px); }
+nav a, button.leve { background:var(--suave); color:var(--indigo); }
+button.perigo { background:#c0362c; }
+button:disabled { opacity:.6; }
+:focus-visible { outline:3px solid #8b7cf6; outline-offset:2px; }
+.caixa { max-width:400px; margin:7vh auto; padding:32px; background:#fff; border:1px solid var(--borda); border-radius:22px; box-shadow:var(--sombra); }
+#login { text-align:center; min-height:0; }
+#login label { text-align:left; }
+.caixa h1 { margin-top:12px; }
+@media (max-width:440px) { .caixa { margin:24px 16px; padding:24px; } }
+form, label { display:grid; gap:6px; }
+form { gap:14px; margin-top:20px; }
+label { font-size:.85rem; font-weight:600; color:var(--mudo); }
+input { font:inherit; width:100%; padding:11px 12px; border:1px solid var(--borda); border-radius:10px; background:#fbfbfe; color:var(--texto); transition:border-color .2s,box-shadow .2s; }
+input:focus { outline:0; border-color:var(--indigo); box-shadow:0 0 0 4px #4f46c826; }
+.erro { color:#b42318; margin:0; }
+.erro:empty { display:none; }
+#previa { width:140px; aspect-ratio:1/1; object-fit:cover; border-radius:14px; justify-self:center; }
+small { color:var(--mudo); overflow-wrap:anywhere; }
+#lista { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr)); gap:20px; }
+article { display:flex; flex-direction:column; align-items:flex-start; gap:10px; padding:12px; background:#fff; border:1px solid var(--borda); border-radius:18px; box-shadow:var(--sombra); transition:transform .2s,box-shadow .2s; }
+article:hover { transform:translateY(-4px); box-shadow:0 14px 34px #2e277021; }
+article img { width:100%; aspect-ratio:1/1; object-fit:cover; border-radius:12px; }
+article h2, article p { margin:0; overflow-wrap:anywhere; }
+.genero { padding:3px 11px; border-radius:99px; background:var(--suave); color:var(--indigo); font-size:.78rem; font-weight:700; }
+article audio, article video { width:100%; margin-top:auto; border-radius:10px; }
+article button.apagar { align-self:flex-end; background:none; color:var(--mudo); padding:6px 10px; font-size:.85rem; }
+article button.apagar:hover { background:#fdecea; color:#b42318; }
+#vazio { display:grid; justify-items:center; gap:10px; text-align:center; padding:56px 20px; border:2px dashed #cfcbee; border-radius:22px; background:#fff; }
+#vazio p { margin:0; color:var(--mudo); }
+dialog { width:min(360px,92vw); border:0; border-radius:18px; padding:24px; color:var(--texto); box-shadow:0 20px 60px #1e1b3640; }
+dialog::backdrop { background:#1e1b3666; }
+dialog form { margin:0; }
+dialog p { margin:0; overflow-wrap:anywhere; }
+dialog div { display:flex; justify-content:flex-end; gap:8px; }
+#toast { position:fixed; bottom:24px; left:50%; translate:-50% 20px; max-width:90vw; padding:11px 18px; border-radius:12px; background:var(--texto); color:#fff; opacity:0; pointer-events:none; transition:.25s; }
+#toast.visivel { opacity:1; translate:-50% 0; }
+#login, #inicio, #cadastro { animation:surgir .35s ease; }
+@keyframes surgir { from { opacity:0; } }
+@media (prefers-reduced-motion:reduce) { * { animation:none !important; transition:none !important; } }

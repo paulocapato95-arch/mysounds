@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" href="icone.png">
+<link rel="apple-touch-icon" href="icone.png">
+<title>Minhas músicas</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section id="login" class="caixa" hidden>
+  <span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zm12-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/></svg></span>
+  <h1>Minhas músicas</h1>
+  <form id="formLogin">
+    <label>Usuário <input id="usuario" autocomplete="username" required></label>
+    <label>Senha <input id="senha" type="password" autocomplete="current-password" required></label>
+    <p class="erro" id="erroLogin" role="alert"></p>
+    <button>Entrar</button>
+  </form>
+</section>
+
+<main id="inicio" hidden>
+  <header>
+    <div class="marca"><span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zm12-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/></svg></span><h1>Minhas músicas</h1></div>
+    <nav>
+      <a id="canal" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg>Ir para o Canal</a>
+      <a id="chat" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Acessar Chat</a>
+      <button id="nova"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Nova Música</button>
+      <button id="sair" class="leve"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H4v16h6M15 8l4 4-4 4M19 12H9"/></svg>Sair</button>
+    </nav>
+  </header>
+  <div id="vazio" hidden><span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zm12-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/></svg></span><h2>Sua biblioteca está vazia</h2><p>Adicione a capa e o arquivo da sua primeira faixa.</p><button id="primeira">Cadastrar primeira música</button></div>
+  <div id="lista"></div>
+</main>
+
+<section id="cadastro" class="caixa" hidden>
+  <h1>Nova música</h1>
+  <form id="formMusica">
+    <label>Capa <input id="capa" type="file" accept="image/*" required></label>
+    <img id="previa" alt="Prévia da capa" hidden>
+    <label>Arquivo MP3 ou MP4 <input id="midia" type="file" accept=".mp3,.mp4,audio/mpeg,video/mp4" required></label>
+    <small id="nomeArquivo"></small>
+    <label>Título <input id="titulo" required></label>
+    <label>Gênero <input id="genero" required></label>
+    <p class="erro" id="erroMusica" role="alert"></p>
+    <button id="salvar">Salvar música</button>
+    <button type="button" id="voltar" class="leve">Voltar</button>
+  </form>
+</section>
+
+<dialog id="confirma">
+  <form method="dialog">
+    <h2>Excluir música?</h2>
+    <p id="textoConfirma"></p>
+    <div><button value="nao" class="leve">Cancelar</button><button value="sim" class="perigo">Excluir</button></div>
+  </form>
+</dialog>
+<div id="toast" role="status"></div>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
